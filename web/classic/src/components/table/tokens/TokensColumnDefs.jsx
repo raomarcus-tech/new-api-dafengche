@@ -353,6 +353,7 @@ const renderOperations = (
   text,
   record,
   onOpenLink,
+  onUseKey,
   setEditingToken,
   setShowEdit,
   manageToken,
@@ -409,6 +410,14 @@ const renderOperations = (
           ></Button>
         </Dropdown>
       </SplitButtonGroup>
+
+      <Button
+        type='tertiary'
+        size='small'
+        onClick={() => onUseKey(record)}
+      >
+        {t('使用')}
+      </Button>
 
       {record.status === 1 ? (
         <Button
@@ -476,6 +485,7 @@ export const getTokensColumns = ({
   copyTokenConnectionString,
   manageToken,
   onOpenLink,
+  onUseKey,
   setEditingToken,
   setShowEdit,
   refresh,
@@ -563,6 +573,7 @@ export const getTokensColumns = ({
           text,
           record,
           onOpenLink,
+          onUseKey,
           setEditingToken,
           setShowEdit,
           manageToken,

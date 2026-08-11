@@ -22,7 +22,7 @@ For commercial licensing, please contact support@quantumnous.com
 
 // System Configuration Defaults
 export const DEFAULT_SYSTEM_NAME = '大风车'
-export const DEFAULT_LOGO = '/logo.png'
+export const DEFAULT_LOGO = '/logo.png?v=dafengche-custom-626dadb5'
 
 // LocalStorage Keys
 export const STORAGE_KEYS = {

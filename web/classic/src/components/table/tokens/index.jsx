@@ -39,6 +39,7 @@ import TokensFilters from './TokensFilters';
 import TokensDescription from './TokensDescription';
 import EditTokenModal from './modals/EditTokenModal';
 import CCSwitchModal from './modals/CCSwitchModal';
+import UseKeyModal from './modals/UseKeyModal';
 import { useTokensData } from '../../../hooks/tokens/useTokensData';
 import { useIsMobile } from '../../../hooks/common/useIsMobile';
 import { createCardProPagination } from '../../../helpers/utils';
@@ -66,6 +67,11 @@ function TokensPage() {
   const [prefillKey, setPrefillKey] = useState('');
   const [ccSwitchVisible, setCCSwitchVisible] = useState(false);
   const [ccSwitchKey, setCCSwitchKey] = useState('');
+  const [useKeyVisible, setUseKeyVisible] = useState(false);
+  const [useKeyToken, setUseKeyToken] = useState({
+    name: '',
+    key: '',
+  });
 
   // Keep latest data for handlers inside notifications
   useEffect(() => {
@@ -199,6 +205,17 @@ function TokensPage() {
     setCCSwitchVisible(true);
   }
   openCCSwitchModalRef.current = openCCSwitchModal;
+
+  async function openUseKeyModal(record) {
+    try {
+      const fullKey = await tokensData.fetchTokenKey(record);
+      setUseKeyToken({
+        name: record?.name || '',
+        key: fullKey,
+      });
+      setUseKeyVisible(true);
+    } catch (_) {}
+  }
 
   // Prefill to Fluent handler
   const handlePrefillToFluent = async () => {
@@ -391,6 +408,14 @@ function TokensPage() {
         modelOptions={modelOptions}
       />
 
+      <UseKeyModal
+        visible={useKeyVisible}
+        onClose={() => setUseKeyVisible(false)}
+        tokenKey={useKeyToken.key}
+        tokenName={useKeyToken.name}
+        t={tokensData.t}
+      />
+
       <CardPro
         type='type1'
         descriptionArea={
@@ -434,7 +459,7 @@ function TokensPage() {
         })}
         t={tokensData.t}
       >
-        <TokensTable {...tokensData} />
+        <TokensTable {...tokensData} onUseKey={openUseKeyModal} />
       </CardPro>
     </>
   );
