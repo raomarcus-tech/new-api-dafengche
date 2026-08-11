@@ -12,9 +12,9 @@ import (
 
 var StartTime = time.Now().Unix() // unit: second
 var Version = "v0.0.0"            // this hard coding will be replaced automatically when building, no need to manually change
-var SystemName = "New API"
+var SystemName = "大风车"
 var Footer = ""
-var Logo = ""
+var Logo = "/logo.png?v=dafengche-custom-626dadb5"
 var TopUpLink = ""
 
 // var ChatLink = ""
